@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InvalidInputException;
@@ -12,9 +13,8 @@ use Rak200\HttpInput\Rule;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Rule::class)]
 final class RuleBoolTest extends TestCase
 {
     public function testBareAcceptsExactlyTheCheckboxAndApiPairs(): void

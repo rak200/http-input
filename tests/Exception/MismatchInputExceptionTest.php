@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests\Exception;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InputException;
 use Rak200\HttpInput\Exception\InvalidInputException;
@@ -11,9 +12,8 @@ use Rak200\HttpInput\Exception\MismatchInputException;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(MismatchInputException::class)]
 final class MismatchInputExceptionTest extends TestCase
 {
     public function testExtendsInvalidInputException(): void

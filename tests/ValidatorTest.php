@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InputException;
 use Rak200\HttpInput\Exception\InvalidInputException;
@@ -17,9 +18,8 @@ use Rak200\HttpInput\Validator;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Validator::class)]
 final class ValidatorTest extends TestCase
 {
     public function testValidateReturnsAValidator(): void

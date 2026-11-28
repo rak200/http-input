@@ -18,10 +18,15 @@ use Rak200\HttpInput\Exception\InputException;
 final class Outcome
 {
     /**
+     * Creates the outcome of one application: the value the chain produced
+     * and the failures it collected along the way.
+     *
      * @param list<InputException> $failures
      */
     public function __construct(
+        /** The coerced value — null when coercion itself failed. */
         public readonly mixed $value,
+        /** The failures the chain produced, in order, none of them thrown yet. */
         public readonly array $failures = [],
     ) {}
 

@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests\Exception;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InputException;
 use Rak200\HttpInput\Exception\MissingInputException;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(MissingInputException::class)]
 final class MissingInputExceptionTest extends TestCase
 {
     public function testIsAnInputException(): void

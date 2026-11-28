@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\HttpInput\Tests;
 
 use LogicException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InvalidInputException;
 use Rak200\HttpInput\Exception\MissingInputException;
@@ -13,9 +14,8 @@ use Rak200\HttpInput\Schema;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Schema::class)]
 final class SchemaTest extends TestCase
 {
     public function testTheRfcSchemaExamplePassesEndToEnd(): void

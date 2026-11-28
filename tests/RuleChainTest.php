@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Constraint;
 use Rak200\HttpInput\Exception\FormatInputException;
@@ -19,9 +20,8 @@ use function is_string;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Rule::class)]
 final class RuleChainTest extends TestCase
 {
     public function testCoercionFailureShortCircuitsTheVerifiers(): void

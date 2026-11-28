@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\HttpInput\Tests;
 
 use LogicException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Rule;
 use Rak200\HttpInput\Tests\Fixture\Color;
@@ -15,9 +16,8 @@ use Rak200\HttpInput\Tests\Fixture\Solo;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Rule::class)]
 final class RuleEnumTest extends TestCase
 {
     public function testIntBackedEnumMatchesByBackedValueCoercingTheScalarFirst(): void

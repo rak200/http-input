@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\MissingInputException;
 use Rak200\HttpInput\Exception\OutOfRangeInputException;
@@ -11,9 +12,8 @@ use Rak200\HttpInput\Result;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Result::class)]
 final class ResultTest extends TestCase
 {
     public function testACleanResultExposesTheTree(): void

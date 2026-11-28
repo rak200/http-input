@@ -6,6 +6,7 @@ namespace Rak200\HttpInput\Tests;
 
 use DateTimeImmutable;
 use LogicException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Accessor;
 use Rak200\HttpInput\Constraint;
@@ -23,9 +24,8 @@ use function is_int;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Accessor::class)]
 final class AccessorTest extends TestCase
 {
     // --- value(): the strict terminal -----------------------------------

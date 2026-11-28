@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InvalidInputException;
 use Rak200\HttpInput\Outcome;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Outcome::class)]
 final class OutcomeTest extends TestCase
 {
     public function testASuccessfulOutcomeCarriesTheValueAndNoFailures(): void
