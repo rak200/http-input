@@ -1,7 +1,6 @@
 {
     "name": "rak200/http-input",
     "description": "Strict, typed reading and validation of HTTP request data (GET/POST/cookies/server/JSON bodies) for PHP 8.4+. A constraint chain with three terminals — throw, fall back, or collect — over any source array. Built on rak200/utils.",
-    "version": "0.4.1",
     "type": "library",
     "license": "MIT",
     "keywords": ["input", "request", "http", "get", "post", "validation", "json", "php84"],
@@ -19,18 +18,20 @@
     },
     "require": {
         "php": "^8.4",
+        "ext-filter": "*",
         "rak200/utils": "^4.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^13.1",
-        "phpstan/phpstan": "^2.1",
-        "friendsofphp/php-cs-fixer": "^3.75",
-        "infection/infection": "^0.34.0"
+        "rak200/coding-standard-php": "^0.8.0"
     },
     "repositories": [
         {
             "type": "vcs",
             "url": "https://github.com/rak200/utils"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/rak200/coding-standard-php"
         }
     ],
     "autoload": {
@@ -44,20 +45,26 @@
         }
     },
     "scripts": {
+        "lint": "php-cs-fixer fix --dry-run --diff",
+        "fix": "php-cs-fixer fix",
+        "analyse": "phpstan analyse --memory-limit=512M",
         "test": "phpunit",
-        "phpstan": "phpstan analyse --memory-limit=512M",
-        "cs-check": "php-cs-fixer fix --dry-run --diff",
-        "cs-fix": "php-cs-fixer fix",
-        "infection": [
+        "coverage": "coverage-floor",
+        "scan": "rak200-scan",
+        "mutation": [
             "Composer\\Config::disableProcessTimeout",
             "@putenv XDEBUG_MODE=coverage",
             "infection --threads=max"
-        ],
-        "infection-diff": [
-            "Composer\\Config::disableProcessTimeout",
-            "@putenv XDEBUG_MODE=coverage",
-            "infection --threads=max --git-diff-lines --git-diff-base=master"
         ]
+    },
+    "scripts-descriptions": {
+        "lint": "Formatting, check-only",
+        "fix": "Formatting, applied — the only local-only verb",
+        "analyse": "Static analysis",
+        "test": "The suite",
+        "coverage": "The coverage floor, from .coverage-floor",
+        "scan": "The security scanner, from Layer 2 (semgrep itself is installed outside Composer)",
+        "mutation": "The mutation floor; CI narrows it to the changed lines on a pull request"
     },
     "config": {
         "allow-plugins": {

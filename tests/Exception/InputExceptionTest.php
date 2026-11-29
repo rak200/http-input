@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests\Exception;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InputException;
 use Rak200\HttpInput\Exception\InvalidInputException;
@@ -12,9 +13,8 @@ use RuntimeException;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(InputException::class)]
 final class InputExceptionTest extends TestCase
 {
     public function testIsAbstract(): void
@@ -41,6 +41,18 @@ final class InputExceptionTest extends TestCase
 
         $this->assertSame($failure, $failure->forKey('page'));   // fluent, so a throw site can bind inline
         $this->assertSame('page', $failure->key());
+    }
+
+    public function testAtIsNullForAFailureOfTheFieldItself(): void
+    {
+        $this->assertNull(new InvalidInputException('must be an integer')->at());
+    }
+
+    public function testNestComposesTheSegmentsOutsideIn(): void
+    {
+        $failure = new InvalidInputException('must be an integer')->nest('qty')->nest('0');
+
+        $this->assertSame('0.qty', $failure->at());
     }
 
     public function testKeyUnderReturnsTheParentForAFieldLevelFailure(): void

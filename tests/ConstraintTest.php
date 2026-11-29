@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests;
 
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Constraint;
 use Rak200\HttpInput\Violation;
@@ -12,9 +13,10 @@ use function is_int;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+// Constraint is an interface, which PHPUnit refuses as a coverage target. This test pins
+// the contract through an implementation of its own, so it covers no class of the library's.
+#[CoversNothing]
 final class ConstraintTest extends TestCase
 {
     public function testPassingValueYieldsNull(): void

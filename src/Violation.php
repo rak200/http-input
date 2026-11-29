@@ -19,11 +19,16 @@ use Rak200\HttpInput\Exception\InputException;
 final class Violation
 {
     /**
+     * Creates a violation from its message and, optionally, the exception
+     * subtype it should surface as.
+     *
      * @param null|class-string<InputException> $exceptionClass raised instead
      *                                                          of the default InvalidInputException when given
      */
     public function __construct(
+        /** The field-agnostic predicate the failure reports, such as `must be at least 1`. */
         public readonly string $message,
+        /** The {@see InputException} subtype to raise, or null for the default `InvalidInputException`. */
         public readonly ?string $exceptionClass = null,
     ) {}
 }

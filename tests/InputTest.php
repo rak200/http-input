@@ -6,12 +6,14 @@ namespace Rak200\HttpInput\Tests;
 
 use JsonException;
 use PHPUnit\Framework\Attributes\BackupGlobals;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Accessor;
 use Rak200\HttpInput\Input;
 use Rak200\HttpInput\Rule;
 use Rak200\HttpInput\Schema;
 use Rak200\HttpInput\Tests\Fixture\PhpStreamMock;
+use Rak200\HttpInput\Validator;
 
 use function restore_error_handler;
 use function set_error_handler;
@@ -20,12 +22,28 @@ use function stream_wrapper_restore;
 use function stream_wrapper_unregister;
 
 /**
- * @internal
+ * A test that writes a superglobal carries `#[BackupGlobals(true)]`, so the write never leaks
+ * into the tests after it. `Input::json()` is read through {@see PhpStreamMock}, which says how
+ * to restore the wrapper it replaces.
  *
- * @coversNothing
+ * @internal
  */
+#[CoversClass(Input::class)]
 final class InputTest extends TestCase
 {
+    public function testFromBindsAnySourceArray(): void
+    {
+        $this->assertSame(2, Input::from(['page' => '2'], 'page')->int()->value());
+    }
+
+    public function testValidateOpensCollectModeOverThePayload(): void
+    {
+        $form = Input::validate(['age' => '30']);
+
+        $this->assertInstanceOf(Validator::class, $form);
+        $this->assertSame(30, $form->field('age')->int()->get());
+    }
+
     #[BackupGlobals(true)]
     public function testGetBindsTheGetSuperglobal(): void
     {

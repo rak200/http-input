@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Rak200\HttpInput\Tests;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\InvalidInputException;
 use Rak200\HttpInput\Exception\OutOfRangeInputException;
@@ -12,9 +13,8 @@ use Rak200\HttpInput\Rule;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Rule::class)]
 final class RuleTemporalTest extends TestCase
 {
     public function testDateParsesItsMask(): void

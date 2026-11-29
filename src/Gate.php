@@ -21,6 +21,9 @@ use Rak200\HttpInput\Exception\InvalidInputException;
 final class Gate
 {
     /**
+     * Creates a gate over the validator's collector, open only when every
+     * dependency handed to `requires()` was non-null.
+     *
      * @param Closure(string, InputException): void $recorder the validator's collector
      * @param bool                                  $active   false when a dependency was null
      */

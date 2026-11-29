@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Rak200\HttpInput\Tests;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Rak200\HttpInput\Exception\OutOfRangeInputException;
 use Rak200\HttpInput\Violation;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversClass(Violation::class)]
 final class ViolationTest extends TestCase
 {
     public function testHoldsMessageWithNoExceptionSubtypeByDefault(): void
